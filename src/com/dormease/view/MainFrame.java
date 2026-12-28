@@ -67,7 +67,7 @@ public class MainFrame extends JFrame {
 
         // Sidebar
         JPanel sidebar = new JPanel(new BorderLayout(0, 16));
-        sidebar.setPreferredSize(new Dimension(240, 0));
+        sidebar.setPreferredSize(new Dimension(252, 0));
         sidebar.setBackground(Theme.sidebar());
         sidebar.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(0, 0, 0, 1, Theme.border()),
@@ -88,9 +88,11 @@ public class MainFrame extends JFrame {
         JLabel appName = new JLabel("DormEase");
         appName.setFont(Theme.heading());
         appName.setForeground(Theme.textPrimary());
+        appName.setBorder(new EmptyBorder(0, 0, 0, 10));
         JLabel appSub = new JLabel("Management System");
         appSub.setFont(Theme.font(Font.PLAIN, 11));
         appSub.setForeground(Theme.textSecondary());
+        appSub.setBorder(new EmptyBorder(0, 0, 0, 10));
         brandText.add(appName);
         brandText.add(appSub);
         brand.add(logo);
@@ -124,9 +126,11 @@ public class MainFrame extends JFrame {
         JLabel uName = new JLabel(currentUser.getFullName());
         uName.setFont(Theme.bodyBold());
         uName.setForeground(Theme.textPrimary());
+        uName.setBorder(new EmptyBorder(0, 0, 0, 10));
         JLabel uRole = new JLabel(currentUser.isAdmin() ? "Administrator" : "Caretaker");
         uRole.setFont(Theme.font(Font.PLAIN, 11));
         uRole.setForeground(Theme.textSecondary());
+        uRole.setBorder(new EmptyBorder(0, 0, 0, 10));
         uInfo.add(uName);
         uInfo.add(uRole);
         userBox.add(uInfo, BorderLayout.CENTER);

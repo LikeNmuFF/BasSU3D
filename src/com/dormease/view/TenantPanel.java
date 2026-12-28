@@ -71,7 +71,7 @@ public class TenantPanel extends JPanel {
 
         add(UiComponents.pageHeader(
             "Tenants & Contracts",
-            "Profiles, emergency contacts, room assignments, and contract expiry alerts.",
+            "Profiles, contacts, room assignments, and expiry alerts.",
             actions
         ), BorderLayout.NORTH);
 

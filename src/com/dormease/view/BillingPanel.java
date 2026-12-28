@@ -74,7 +74,7 @@ public class BillingPanel extends JPanel {
 
         add(UiComponents.pageHeader(
             "Billing & Receipts",
-            "Itemized rent, electricity, water, automated overdue late fees, and payments.",
+            "Monthly rent, utilities, late fees, and payments.",
             actions
         ), BorderLayout.NORTH);
 
@@ -108,8 +108,10 @@ public class BillingPanel extends JPanel {
         filters.add(statusCombo);
 
         summaryLbl = new JLabel("");
-        summaryLbl.setFont(Theme.mono(Font.BOLD, 12));
+        summaryLbl.setHorizontalAlignment(SwingConstants.RIGHT);
+        summaryLbl.setFont(Theme.font(Font.BOLD, 12));
         summaryLbl.setForeground(Theme.textSecondary());
+        summaryLbl.setBorder(new EmptyBorder(0, 16, 0, 8));
 
         toolbar.add(filters, BorderLayout.WEST);
         toolbar.add(summaryLbl, BorderLayout.EAST);
@@ -120,7 +122,7 @@ public class BillingPanel extends JPanel {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         table = UiComponents.createStyledTable(model);
-        int[] widths = {70, 74, 130, 56, 82, 82, 74, 88, 82, 86, 118};
+        int[] widths = {70, 74, 130, 56, 78, 78, 72, 86, 78, 82, 118};
         for (int i = 0; i < widths.length; i++) {
             table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
         }
@@ -176,7 +178,7 @@ public class BillingPanel extends JPanel {
             });
         }
         summaryLbl.setText("Collected: " + ReceiptPrinter.money(totalCollected)
-            + "   |   Balance: " + ReceiptPrinter.money(totalBalance));
+            + "   •   Balance: " + ReceiptPrinter.money(totalBalance));
     }
 
     private Bill selectedBill() {

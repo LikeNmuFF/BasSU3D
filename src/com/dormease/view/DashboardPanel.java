@@ -105,13 +105,13 @@ public class DashboardPanel extends JPanel {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         JTable ticketTable = UiComponents.createStyledTable(ticketModel);
-        ticketTable.getColumnModel().getColumn(0).setPreferredWidth(78);
+        ticketTable.getColumnModel().getColumn(0).setPreferredWidth(80);
         ticketTable.getColumnModel().getColumn(0).setCellRenderer(new UiComponents.BaseCellRenderer(SwingConstants.LEFT, true));
-        ticketTable.getColumnModel().getColumn(1).setPreferredWidth(58);
-        ticketTable.getColumnModel().getColumn(2).setPreferredWidth(120);
-        ticketTable.getColumnModel().getColumn(3).setPreferredWidth(85);
+        ticketTable.getColumnModel().getColumn(1).setPreferredWidth(68);
+        ticketTable.getColumnModel().getColumn(2).setPreferredWidth(148);
+        ticketTable.getColumnModel().getColumn(3).setPreferredWidth(76);
         ticketTable.getColumnModel().getColumn(3).setCellRenderer(new UiComponents.StatusBadgeRenderer());
-        ticketTable.getColumnModel().getColumn(4).setPreferredWidth(105);
+        ticketTable.getColumnModel().getColumn(4).setPreferredWidth(108);
         ticketTable.getColumnModel().getColumn(4).setCellRenderer(new UiComponents.StatusBadgeRenderer());
         ticketCard.add(ticketTitle, BorderLayout.NORTH);
         ticketCard.add(UiComponents.wrapTable(ticketTable), BorderLayout.CENTER);
@@ -179,7 +179,7 @@ public class DashboardPanel extends JPanel {
             Room r = roomController.getRoomById(t.getRoomId());
             String rNo = r == null ? t.getRoomId() : r.getRoomNumber();
             ticketModel.addRow(new Object[]{
-                t.getId(), rNo, t.getCategory() + " (" + DateUtil.formatDisplay(t.getDateLogged()).substring(0, 6) + ")",
+                t.getId(), rNo, t.getCategory() + " · " + DateUtil.formatDisplay(t.getDateLogged()).substring(0, 6),
                 t.getPriority(), t.getStatus()
             });
         }

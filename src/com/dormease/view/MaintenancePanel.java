@@ -98,8 +98,10 @@ public class MaintenancePanel extends JPanel {
         filters.add(priorityCombo);
 
         costSummaryLbl = new JLabel("");
-        costSummaryLbl.setFont(Theme.mono(Font.BOLD, 12));
+        costSummaryLbl.setHorizontalAlignment(SwingConstants.RIGHT);
+        costSummaryLbl.setFont(Theme.font(Font.BOLD, 12));
         costSummaryLbl.setForeground(Theme.textSecondary());
+        costSummaryLbl.setBorder(new EmptyBorder(0, 16, 0, 8));
 
         toolbar.add(filters, BorderLayout.WEST);
         toolbar.add(costSummaryLbl, BorderLayout.EAST);
@@ -110,7 +112,7 @@ public class MaintenancePanel extends JPanel {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         table = UiComponents.createStyledTable(model);
-        int[] widths = {78, 62, 92, 230, 100, 90, 90, 118};
+        int[] widths = {78, 56, 88, 224, 104, 112, 86, 116};
         for (int i = 0; i < widths.length; i++) {
             table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
         }

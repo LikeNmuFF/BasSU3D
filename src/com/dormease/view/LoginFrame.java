@@ -34,8 +34,8 @@ public class LoginFrame extends JFrame {
         this.dashboardController = dashboardController;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(480, 580);
-        setMinimumSize(new Dimension(440, 540));
+        setSize(500, 610);
+        setMinimumSize(new Dimension(460, 560));
         setLocationRelativeTo(null);
         setContentPane(buildContent());
     }
@@ -48,7 +48,7 @@ public class LoginFrame extends JFrame {
         UiComponents.RoundedPanel card = new UiComponents.RoundedPanel(16, Theme.card(), Theme.border());
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new EmptyBorder(32, 32, 28, 32));
-        card.setPreferredSize(new Dimension(380, 470));
+        card.setPreferredSize(new Dimension(412, 500));
 
         // Brand icon badge
         UiComponents.RoundedPanel iconWrap = new UiComponents.RoundedPanel(12, Theme.accentSoft(), null);
@@ -109,26 +109,31 @@ public class LoginFrame extends JFrame {
 
         UiComponents.RoundedPanel hint = new UiComponents.RoundedPanel(10, Theme.surfaceSubtle(), Theme.border());
         hint.setLayout(new BoxLayout(hint, BoxLayout.Y_AXIS));
-        hint.setBorder(new EmptyBorder(10, 12, 10, 12));
+        hint.setBorder(new EmptyBorder(10, 14, 10, 14));
         hint.setAlignmentX(Component.LEFT_ALIGNMENT);
-        hint.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
+        hint.setMaximumSize(new Dimension(Integer.MAX_VALUE, 76));
 
         JLabel hintTitle = new JLabel("Demo Accounts (SHA-256 Verified)");
         hintTitle.setFont(Theme.font(Font.BOLD, 11));
         hintTitle.setForeground(Theme.textSecondary());
-        JLabel hintBody = new JLabel("Admin: admin / admin123   |   Caretaker: caretaker / care123");
-        hintBody.setFont(Theme.mono(Font.PLAIN, 10.5f));
-        hintBody.setForeground(Theme.textSecondary());
+        JLabel hintAdmin = new JLabel("Admin:     admin / admin123");
+        hintAdmin.setFont(Theme.mono(Font.PLAIN, 11f));
+        hintAdmin.setForeground(Theme.textSecondary());
+        JLabel hintCare = new JLabel("Caretaker: caretaker / care123");
+        hintCare.setFont(Theme.mono(Font.PLAIN, 11f));
+        hintCare.setForeground(Theme.textSecondary());
         hint.add(hintTitle);
         hint.add(Box.createVerticalStrut(4));
-        hint.add(hintBody);
+        hint.add(hintAdmin);
+        hint.add(Box.createVerticalStrut(2));
+        hint.add(hintCare);
 
         // Form wrapper to keep left alignment under centered brand header
         JPanel formWrap = new JPanel();
         formWrap.setOpaque(false);
         formWrap.setLayout(new BoxLayout(formWrap, BoxLayout.Y_AXIS));
         formWrap.setAlignmentX(Component.CENTER_ALIGNMENT);
-        formWrap.setMaximumSize(new Dimension(Integer.MAX_VALUE, 320));
+        formWrap.setMaximumSize(new Dimension(Integer.MAX_VALUE, 345));
         formWrap.add(userLbl);
         formWrap.add(Box.createVerticalStrut(6));
         formWrap.add(usernameField);

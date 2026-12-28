@@ -71,15 +71,14 @@ public final class UiComponents {
             setFocusPainted(false);
             setOpaque(false);
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            setBorder(new EmptyBorder(10, 16, 10, 16));
-            setPreferredSize(new Dimension(Math.max(96, super.getPreferredSize().width + 8), Theme.MIN_TAP_HEIGHT));
+            setBorder(new EmptyBorder(10, 18, 10, 18));
             setMinimumSize(new Dimension(80, Theme.MIN_TAP_HEIGHT));
         }
 
         @Override
         public Dimension getPreferredSize() {
             Dimension d = super.getPreferredSize();
-            return new Dimension(d.width, Math.max(Theme.MIN_TAP_HEIGHT, d.height));
+            return new Dimension(d.width + 12, Math.max(Theme.MIN_TAP_HEIGHT, d.height));
         }
 
         @Override
@@ -249,17 +248,20 @@ public final class UiComponents {
         JLabel titleLbl = new JLabel(title);
         titleLbl.setFont(Theme.caption());
         titleLbl.setForeground(Theme.textSecondary());
+        titleLbl.setBorder(new EmptyBorder(0, 0, 0, 8));
         JLabel iconLbl = new JLabel(UiIcons.get(iconKind, 18, iconTint));
-        top.add(titleLbl, BorderLayout.WEST);
+        top.add(titleLbl, BorderLayout.CENTER);
         top.add(iconLbl, BorderLayout.EAST);
 
         JLabel valLbl = new JLabel(value);
         valLbl.setFont(Theme.kpiValue());
         valLbl.setForeground(Theme.textPrimary());
+        valLbl.setBorder(new EmptyBorder(0, 0, 0, 8));
 
         JLabel subLbl = new JLabel(subtitle);
         subLbl.setFont(Theme.caption());
         subLbl.setForeground(Theme.textSecondary());
+        subLbl.setBorder(new EmptyBorder(0, 0, 0, 8));
 
         card.add(top, BorderLayout.NORTH);
         card.add(valLbl, BorderLayout.CENTER);
@@ -300,19 +302,17 @@ public final class UiComponents {
     public static JPanel pageHeader(String title, String subtitle, JComponent rightActions) {
         JPanel header = new JPanel(new BorderLayout(16, 0));
         header.setOpaque(false);
-        JPanel left = new JPanel();
+        JPanel left = new JPanel(new BorderLayout(0, 4));
         left.setOpaque(false);
-        left.setLayout(new BoxLayout(left, BoxLayout.Y_AXIS));
         JLabel t = new JLabel(title);
         t.setFont(Theme.title());
         t.setForeground(Theme.textPrimary());
         JLabel s = new JLabel(subtitle);
         s.setFont(Theme.body());
         s.setForeground(Theme.textSecondary());
-        left.add(t);
-        left.add(Box.createVerticalStrut(4));
-        left.add(s);
-        header.add(left, BorderLayout.WEST);
+        left.add(t, BorderLayout.NORTH);
+        left.add(s, BorderLayout.CENTER);
+        header.add(left, BorderLayout.CENTER);
         if (rightActions != null) {
             header.add(rightActions, BorderLayout.EAST);
         }
