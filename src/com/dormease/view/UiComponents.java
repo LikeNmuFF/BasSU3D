@@ -4,9 +4,13 @@ import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.plaf.basic.BasicComboBoxUI;
+import javax.swing.plaf.basic.BasicComboPopup;
+import javax.swing.plaf.basic.ComboPopup;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableModel;
+import javax.swing.text.JTextComponent;
 
 /**
  * Reusable flat Apple HIG Swing components (rounded cards, flat buttons, status badges, tables).
@@ -285,6 +289,9 @@ public final class UiComponents {
         c.setFont(Theme.body());
         c.setBackground(Theme.card());
         c.setForeground(Theme.textPrimary());
+        if (c instanceof JTextComponent) {
+            ((JTextComponent) c).setCaretColor(Theme.textPrimary());
+        }
         c.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(Theme.border(), 1, true),
             new EmptyBorder(8, 12, 8, 12)
@@ -293,10 +300,85 @@ public final class UiComponents {
     }
 
     public static void styleCombo(JComboBox<?> box) {
+        box.setUI(new FlatComboBoxUI());
         box.setFont(Theme.body());
         box.setBackground(Theme.card());
         box.setForeground(Theme.textPrimary());
+        box.setOpaque(true);
+        box.setBorder(BorderFactory.createLineBorder(Theme.border(), 1, true));
+        box.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                          boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                setFont(Theme.body());
+                setBorder(new EmptyBorder(6, 10, 6, 10));
+                if (isSelected) {
+                    setBackground(Theme.accentSoft());
+                    setForeground(Theme.accent());
+                } else {
+                    setBackground(Theme.card());
+                    setForeground(Theme.textPrimary());
+                }
+                return this;
+            }
+        });
         box.setPreferredSize(new Dimension(Math.max(130, box.getPreferredSize().width), 40));
+    }
+
+    private static final class FlatComboBoxUI extends BasicComboBoxUI {
+        @Override
+        protected JButton createArrowButton() {
+            JButton btn = new JButton() {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(Theme.card());
+                    g2.fillRect(0, 0, getWidth(), getHeight());
+                    int cx = getWidth() / 2;
+                    int cy = getHeight() / 2;
+                    g2.setColor(Theme.textSecondary());
+                    g2.setStroke(new BasicStroke(1.6f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                    g2.drawLine(cx - 4, cy - 2, cx, cy + 2);
+                    g2.drawLine(cx, cy + 2, cx + 4, cy - 2);
+                    g2.dispose();
+                }
+            };
+            btn.setBorder(BorderFactory.createEmptyBorder());
+            btn.setContentAreaFilled(false);
+            btn.setFocusPainted(false);
+            btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            return btn;
+        }
+
+        @Override
+        public void paintCurrentValueBackground(Graphics g, Rectangle bounds, boolean hasFocus) {
+            g.setColor(Theme.card());
+            g.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+        }
+
+        @Override
+        protected ComboPopup createPopup() {
+            BasicComboPopup popup = new BasicComboPopup(comboBox) {
+                @Override
+                protected void configurePopup() {
+                    super.configurePopup();
+                    setBorder(BorderFactory.createLineBorder(Theme.border(), 1));
+                    setBackground(Theme.card());
+                }
+
+                @Override
+                protected void configureList() {
+                    super.configureList();
+                    list.setBackground(Theme.card());
+                    list.setForeground(Theme.textPrimary());
+                    list.setSelectionBackground(Theme.accentSoft());
+                    list.setSelectionForeground(Theme.accent());
+                }
+            };
+            return popup;
+        }
     }
 
     public static JPanel pageHeader(String title, String subtitle, JComponent rightActions) {

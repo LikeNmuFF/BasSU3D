@@ -10,6 +10,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import javax.swing.UIManager;
+
 /**
  * Apple HIG flat design tokens for Light and Dark mode.
  * No gradients, glows, neon, or decorative glassmorphism.
@@ -35,10 +37,26 @@ public final class Theme {
 
     public static void setDark(boolean darkMode) {
         dark = darkMode;
+        applyUiDefaults();
     }
 
     public static void toggleDark() {
         dark = !dark;
+        applyUiDefaults();
+    }
+
+    public static void applyUiDefaults() {
+        UIManager.put("ComboBox.background", card());
+        UIManager.put("ComboBox.foreground", textPrimary());
+        UIManager.put("ComboBox.selectionBackground", accentSoft());
+        UIManager.put("ComboBox.selectionForeground", accent());
+        UIManager.put("List.background", card());
+        UIManager.put("List.foreground", textPrimary());
+        UIManager.put("List.selectionBackground", accentSoft());
+        UIManager.put("List.selectionForeground", accent());
+        UIManager.put("OptionPane.background", canvas());
+        UIManager.put("OptionPane.messageForeground", textPrimary());
+        UIManager.put("Panel.background", canvas());
     }
 
     // Core surface and text tokens

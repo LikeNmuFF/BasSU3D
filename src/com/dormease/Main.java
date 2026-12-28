@@ -4,6 +4,7 @@ import com.dormease.controller.*;
 import com.dormease.repository.*;
 import com.dormease.service.*;
 import com.dormease.view.LoginFrame;
+import com.dormease.view.Theme;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -21,6 +22,7 @@ public class Main {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ignored) {}
+        Theme.applyUiDefaults();
 
         Path dataDir = Paths.get("data");
         UserRepository userRepo = new UserRepository(dataDir);
