@@ -99,7 +99,7 @@ public class MaintenancePanel extends JPanel {
 
         costSummaryLbl = new JLabel("");
         costSummaryLbl.setHorizontalAlignment(SwingConstants.RIGHT);
-        costSummaryLbl.setFont(Theme.font(Font.BOLD, 12));
+        costSummaryLbl.setFont(Theme.semibold(12f));
         costSummaryLbl.setForeground(Theme.textSecondary());
         costSummaryLbl.setBorder(new EmptyBorder(0, 16, 0, 8));
 

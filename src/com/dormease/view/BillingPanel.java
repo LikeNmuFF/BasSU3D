@@ -109,7 +109,7 @@ public class BillingPanel extends JPanel {
 
         summaryLbl = new JLabel("");
         summaryLbl.setHorizontalAlignment(SwingConstants.RIGHT);
-        summaryLbl.setFont(Theme.font(Font.BOLD, 12));
+        summaryLbl.setFont(Theme.semibold(12f));
         summaryLbl.setForeground(Theme.textSecondary());
         summaryLbl.setBorder(new EmptyBorder(0, 16, 0, 8));
 

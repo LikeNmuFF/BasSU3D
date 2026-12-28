@@ -59,7 +59,7 @@ public class LoginFrame extends JFrame {
         iconWrap.add(new JLabel(UiIcons.get(UiIcons.Kind.HOME, 26, Theme.accent())));
 
         JLabel title = new JLabel("DormEase");
-        title.setFont(Theme.font(Font.BOLD, 26));
+        title.setFont(Theme.display(26f, -0.025f));
         title.setForeground(Theme.textPrimary());
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -72,6 +72,7 @@ public class LoginFrame extends JFrame {
         userLbl.setFont(Theme.bodyBold());
         userLbl.setForeground(Theme.textPrimary());
         userLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
+        userLbl.setMaximumSize(new Dimension(Integer.MAX_VALUE, 22));
 
         usernameField = UiComponents.createTextField(20);
         usernameField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
@@ -82,6 +83,7 @@ public class LoginFrame extends JFrame {
         passLbl.setFont(Theme.bodyBold());
         passLbl.setForeground(Theme.textPrimary());
         passLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
+        passLbl.setMaximumSize(new Dimension(Integer.MAX_VALUE, 22));
 
         passwordField = UiComponents.createPasswordField(20);
         passwordField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
@@ -114,7 +116,7 @@ public class LoginFrame extends JFrame {
         hint.setMaximumSize(new Dimension(Integer.MAX_VALUE, 76));
 
         JLabel hintTitle = new JLabel("Demo Accounts (SHA-256 Verified)");
-        hintTitle.setFont(Theme.font(Font.BOLD, 11));
+        hintTitle.setFont(Theme.semibold(11.5f));
         hintTitle.setForeground(Theme.textSecondary());
         JLabel hintAdmin = new JLabel("Admin:     admin / admin123");
         hintAdmin.setFont(Theme.mono(Font.PLAIN, 11f));

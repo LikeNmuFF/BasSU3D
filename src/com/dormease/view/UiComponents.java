@@ -217,7 +217,7 @@ public final class UiComponents {
             public Component getTableCellRendererComponent(JTable tbl, Object val, boolean sel,
                                                            boolean focus, int row, int col) {
                 super.getTableCellRendererComponent(tbl, val, false, false, row, col);
-                setFont(Theme.font(Font.BOLD, 12));
+                setFont(Theme.tableHeader());
                 setForeground(Theme.textSecondary());
                 setBackground(Theme.surfaceSubtle());
                 setBorder(BorderFactory.createCompoundBorder(

@@ -3,8 +3,11 @@ package com.dormease.view;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
+import java.awt.font.TextAttribute;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -13,8 +16,12 @@ import java.util.Set;
  */
 public final class Theme {
     private static boolean dark = false;
-    private static final String SANS_FAMILY = pickFont("SF Pro Text", "Inter", "Segoe UI", Font.SANS_SERIF);
-    private static final String MONO_FAMILY = pickFont("SF Mono", "JetBrains Mono", "Consolas", Font.MONOSPACED);
+    private static final String DISPLAY_FAMILY  = pickFont("SF Pro Display", "Inter", "Segoe UI Variable", "Segoe UI", Font.SANS_SERIF);
+    private static final String SEMIBOLD_FAMILY = pickFont("SF Pro Text", "Inter", "Segoe UI Semibold", "Segoe UI", Font.SANS_SERIF);
+    private static final String BODY_FAMILY     = pickFont("SF Pro Text", "Inter", "Segoe UI Variable", "Segoe UI", Font.SANS_SERIF);
+    private static final String MONO_FAMILY     = pickFont("SF Mono", "Cascadia Mono", "JetBrains Mono", "Consolas", Font.MONOSPACED);
+    // "Segoe UI Semibold" is already 600 weight; applying Font.BOLD would double-bold it
+    private static final int SEMIBOLD_STYLE     = SEMIBOLD_FAMILY.equals("Segoe UI Semibold") ? Font.PLAIN : Font.BOLD;
 
     public static final int RADIUS_CARD = 12;
     public static final int RADIUS_CONTROL = 10;
@@ -62,23 +69,38 @@ public final class Theme {
     public static Color tableAlt() { return dark ? new Color(0x262628) : new Color(0xFAFAFC); }
     public static Color tableSelectBg() { return dark ? new Color(0x1E3A5F) : new Color(0xEBF4FF); }
 
-    // Typography
+    // Typography (optical display / semibold UI / body / tabular mono pairing)
     public static Font font(int style, float size) {
-        return new Font(SANS_FAMILY, style, Math.round(size));
+        return new Font(BODY_FAMILY, style, Math.round(size));
+    }
+
+    public static Font display(float size, float tracking) {
+        return tracked(new Font(DISPLAY_FAMILY, Font.BOLD, Math.round(size)), tracking);
+    }
+
+    public static Font semibold(float size) {
+        return new Font(SEMIBOLD_FAMILY, SEMIBOLD_STYLE, Math.round(size));
     }
 
     public static Font mono(int style, float size) {
         return new Font(MONO_FAMILY, style, Math.round(size));
     }
 
-    public static Font title()      { return font(Font.BOLD, 24); }
-    public static Font heading()    { return font(Font.BOLD, 17); }
-    public static Font subheading() { return font(Font.BOLD, 14); }
-    public static Font body()       { return font(Font.PLAIN, 13); }
-    public static Font bodyBold()   { return font(Font.BOLD, 13); }
-    public static Font caption()    { return font(Font.PLAIN, 12); }
-    public static Font badge()      { return font(Font.BOLD, 11); }
-    public static Font kpiValue()   { return font(Font.BOLD, 26); }
+    public static Font title()       { return display(24f, -0.02f); }
+    public static Font heading()     { return display(17f, -0.015f); }
+    public static Font kpiValue()    { return display(26f, -0.025f); }
+    public static Font subheading()  { return semibold(14.5f); }
+    public static Font body()        { return font(Font.PLAIN, 13f); }
+    public static Font bodyBold()    { return semibold(13f); }
+    public static Font tableHeader() { return semibold(12f); }
+    public static Font caption()     { return font(Font.PLAIN, 12f); }
+    public static Font badge()       { return tracked(semibold(11.5f), 0.01f); }
+
+    private static Font tracked(Font base, float tracking) {
+        Map<TextAttribute, Object> attrs = new HashMap<>();
+        attrs.put(TextAttribute.TRACKING, tracking);
+        return base.deriveFont(attrs);
+    }
 
     public static Color[] badgeColors(String status) {
         if (status == null) {
